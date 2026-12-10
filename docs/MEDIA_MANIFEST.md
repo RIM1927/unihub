@@ -1,5 +1,18 @@
 # Media Manifest
 
+> **Status 11 Dec 2026:** no stock photo or video is bundled. The build environment's network policy blocks images.unsplash.com, unsplash.com, images.pexels.com, assets.mixkit.co and coverr.co, so no candidate could be downloaded or its licence re-verified at download time. The site uses typographic media slots (`src/lib/media-slots.ts`) instead. Every slot lists its intended usage location below.
+
+| Slot | Usage location | Intended subject | Status |
+|---|---|---|---|
+| `homeHero` | Homepage opening | Student food business at work | Fallback (typographic) |
+| `homeStory` | Homepage seller band | Packing an order for pickup | Fallback |
+| `sellerHero` | Become a Seller | Student entrepreneur preparing orders | Fallback |
+| `aboutStory` | About UniHub | Campus life | Fallback |
+| `campaignFood` | Food & Snacks category | Homemade baked goods (video preferred) | Fallback |
+| `campaignBeauty` | Beauty & Nails category | Nail art appointment (video preferred) | Fallback |
+| Founder portraits | About, Founders | Supplied originals (4:5 crops) | Local preview only until consent |
+
+
 Every photo, video or graphic used in production must have a row here **before** it ships. No hotlinking: approved files are downloaded, checked, optimised and stored in our own storage under `public/media/` or the `public-media` bucket.
 
 Status meanings: **Candidate** = found and licence read on the source page, not yet downloaded or approved. **Approved** = founder-approved, downloaded, stored locally, alt text written. **Rejected** = do not use.

@@ -65,6 +65,16 @@ Research date: 11 December 2026 (Asia/Kuala_Lumpur). Method: public homepages fe
 - **Relevant to UniHub:** the Business Studio onboarding checklist, a single home screen showing "what needs attention now" (new orders, today's bookings, payments to confirm), and inventory tied to variants.
 - **Avoid:** feature sprawl. Student sellers need 5 screens that work, not 40.
 
+### Airbnb (added for the Phases 0–12 brief; read 11 Dec 2026 from a stored copy)
+- Search bar with category tabs and three fields (where, when, who); themed carousels; listing cards with photo, type + location, price and a numeric rating; a "Guest favorite" badge on many cards. No filter controls or host verification were visible on the homepage snapshot.
+- **Relevant to UniHub:** structured search with few fields (campus + query + type), cards that lead with one honest number (price or duration), and a badge that means something specific. **Avoid:** badges without a published definition — UniHub's badges are defined on the homepage.
+
+## Creative references (Phase 1)
+- **SiteInspire** (read): popular categories include Typographic, E-Commerce, Minimal, Grid Layout and Unusual Layout; featured examples listed by name only (e.g. Stripe Press, Made Thought, Type Darkroom). Informed the typographic, grid-led direction.
+- **Awwwards** (search results only): E-commerce Honors and Typography Honors listings; no visuals inspected.
+- **Pinterest, Behance:** not accessed (sign-in / image content unavailable to text tools). No reference images were collected; none are used.
+UniHub's direction is original: a "campus broadsheet" — editorial type, rules instead of cards, and typographic tiles that state real facts.
+
 ## Opportunity summary for UniHub
 
 1. **Products and appointments in one checkout-and-calendar system.** No observed Malaysian campus competitor shows real appointment booking with availability rules, breaks and no-show handling.

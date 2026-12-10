@@ -1,6 +1,6 @@
 # UniHub — Product Requirements
 
-Status: Phase 0 baseline, awaiting founder review. Source of truth for scope is the UniHub Master Prompt; this document turns it into testable requirements. IDs (e.g. `ORD-04`) are referenced by tests and the roadmap.
+Status: implemented (see IMPLEMENTATION_STATUS.md). The Phases 0–12 brief (MASTER_SPECIFICATION.md) added Airbnb research, the core message “Discover. Support. Connect.”, a Campus Communities page, hackathon story fields, notification preferences and request-based services — all reflected in the build. Defaults in §17 are applied and editable in Admin → Settings / Business Studio. Source of truth for scope is the UniHub Master Prompt; this document turns it into testable requirements. IDs (e.g. `ORD-04`) are referenced by tests and the roadmap.
 
 ## 1. Product
 

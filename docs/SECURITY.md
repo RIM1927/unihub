@@ -1,6 +1,10 @@
 # UniHub Security & Privacy
 
-Status: Phase 0 plan. Each control lists the phase that implements it and the test that proves it.
+Status (11 Dec 2026): implemented controls are verified by tests listed in TESTING.md. As built:
+- **Implemented & tested:** server-side permission checks + RLS (app role without BYPASSRLS); university-scoped moderator permissions; scrypt password hashing; hashed session tokens in HTTP-only SameSite=Lax cookies (Secure in production); single-use hashed email tokens; session revocation on password reset/change/suspension; per-request CSP nonce, `frame-ancestors 'none'`, HSTS (production), nosniff, Referrer-Policy, Permissions-Policy; Next.js server-action origin checks (CSRF); parameterised SQL only; magic-byte upload validation with image re-encoding (EXIF stripped), SVG/HTML rejected, size limits; private media served only through an authorised route with `no-store` and sandbox CSP; verification-document retention (30 days); append-only audit and financial ledgers; Postgres rate limits on auth, verification, checkout, bookings, messages, reports, contact; honeypot on the public contact form; no account enumeration on password reset; CSV formula-injection guard; `npm audit` clean; CI secret scan.
+- **Not yet done:** MFA for staff, captcha, external error monitoring, production object-storage adapter, formal penetration test, legal review.
+
+The original plan follows.
 
 ## 1. Threat model (top risks)
 

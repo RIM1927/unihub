@@ -1,6 +1,8 @@
 # UniHub Database
 
-Engine: PostgreSQL (Supabase). Draft schema: `supabase/schema-draft.sql`. Phase 1 turns it into ordered migrations in `supabase/migrations/` plus a reproducible synthetic `supabase/seed.sql`.
+Engine: PostgreSQL 16. **As built:** ordered migrations in `db/migrations/` (`0001_core`, `0002_rls_and_grants`, `0003_reference_data`, `0004_busy_ranges`) applied by `scripts/migrate.mjs`; synthetic seed `scripts/seed.mjs`. The Phase 0 draft (`supabase/schema-draft.sql`) is kept for history.
+
+Additions since the draft: `users`, `sessions`, `email_tokens`, `email_outbox` (in-app auth), `roles`/`permissions`/`role_permissions`/`user_roles` (scoped RBAC), `conversation_members`, `order_deliveries`, `refund_requests`, `stock_adjustments`, `business_pickup_points`, `working_hours`/`working_breaks`/`blocked_dates`/`booking_settings`, `notification_preferences`, `app_settings`, `hackathon_entries`, `support_requests`. Append-only triggers on `audit_logs`, `order_events`, `payment_events`, `commission_records`, `commission_adjustments`, `refunds`. `app.busy_ranges()` exposes occupied booking times without identities. A trigger keeps listing rating aggregates current.
 
 ## 1. Conventions
 - All app tables in schema `app`; Supabase `auth` owns credentials. `app.profiles.id` = `auth.users.id`.
@@ -57,7 +59,7 @@ founder_profiles, journey_entries, categories, commission_policies, allowed_orde
 | One general conversation per buyer–business pair | partial unique index |
 
 ## 4. Isolation and RLS
-RLS is enabled on every `app` table in Phase 1. Helper functions (`security definer`, fixed `search_path`): `app.is_admin()`, `app.is_member(university)`, `app.is_moderator(university)`, `app.is_business_member(business)`. Writes to orders, bookings, payments, commission and settlements have **no direct insert/update policies**; they happen only inside transactional functions that perform their own checks. The draft file includes a representative policy subset; the full matrix (table × role × operation) is a Phase 1 deliverable with a test for every cell.
+The app connects as `unihub_app` (not owner, no BYPASSRLS) and sets `app.user_id` per transaction. RLS is enabled on orders, order items/events/deliveries, bookings and events, service requests, payments and evidence/events/refund requests, commission records, settlements, conversations, conversation members, messages, notifications, verification requests, carts and cart items. Helpers (`security definer`, fixed `search_path`): `app.current_user_id()`, `app.is_admin()`, `app.is_moderator(u)`, `app.is_business_member(b)`, `app.is_conversation_member(c)`, `app.is_staff_for(u)`. Public catalogue tables (listings, businesses, categories, universities) have no RLS; their visibility is enforced in queries. Writes to orders, bookings, payments, commission and settlements have **no direct insert/update policies**; they happen only inside transactional functions that perform their own checks. The draft file includes a representative policy subset; the full matrix (table × role × operation) is a Phase 1 deliverable with a test for every cell.
 
 ## 5. Indexes (initial)
 Browse `(university_id, status, category_id, created_at desc)`; full-text `gin(search)`; orders by buyer and by business+status; bookings by buyer; messages by conversation+time; notifications by user+unread; audit by entity. Re-check with `EXPLAIN ANALYZE` on seeded data in Phase 2.

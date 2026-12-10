@@ -1,40 +1,56 @@
+<p>
+  <img src="public/brand/unihub-wordmark.svg" alt="UniHub" height="40">
+</p>
+
 # UniHub
 
-**Big ideas. Right on campus.**
+**Big ideas. Right on campus.** — *Discover. Support. Connect.*
 
-UniHub is a campus marketplace for Malaysian universities. It connects student entrepreneurs — bakers, nail artists, barbers, tutors, photographers, makers — with students on their campus, and gives them one place for discovery, messaging, orders, appointments, payment records and business management.
+UniHub is a marketplace for student businesses at Malaysian universities. Students order homemade food, book nail, barber, tutoring and photography appointments, and request custom work from other students on their campus, with one clear record of every order, booking, message and payment.
 
-## Status
-Phase 0 (discovery and architecture) is complete and awaiting review. There is no application code yet. See [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
+![UniHub homepage](docs/screenshots/home-desktop.png)
+
+## What works today
+- **Multi-university marketplace**: campus directory, campus-scoped browsing, search, category/price/availability/rating filters, sorting, pagination, storefronts, favourites, recently viewed, reports.
+- **Three ways to buy**: products through a cart and idempotent checkout; appointments from real open slots; request-based services with written quotes.
+- **Accounts and verification**: email + password, email confirmation, password reset, session revocation; student affiliation by institutional email code or document review by a campus moderator; private documents deleted after 30 days.
+- **Business Studio** for sellers: onboarding checklist, storefront editor, listings with options and stock, availability (hours, breaks, blocked dates), orders, bookings, quotes, customers, reviews, analytics from real transactions, commission and settlements, CSV export.
+- **Payments that don't pretend**: cash or the seller's own DuitNow QR, paid directly to the seller; evidence never confirms a payment; the seller confirms; refunds and disputes are recorded. UniHub doesn't hold money.
+- **Commission engine**: configurable, snapshotted per transaction, immutable ledger, refund adjustments, seller settlement workflow, reconciliation. *The commercial rate is pending founder approval; only a clearly labelled development policy exists.*
+- **Trust**: buyer–seller messaging (order/booking-linked, attachments, blocking), notifications with preferences, reviews only from completed transactions, moderation, disputes, audit log.
+- **Administration**: platform admins and campus moderators with separate, university-scoped permissions.
+
+| Marketplace | Business Studio | Administration |
+|---|---|---|
+| ![Marketplace](docs/screenshots/marketplace-desktop.png) | ![Seller dashboard](docs/screenshots/seller-dashboard.png) | ![Admin](docs/screenshots/admin-dashboard.png) |
+
+Demo businesses, listings and reviews in development builds are **synthetic and labelled "Demo data"**.
+
+## Stack
+Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · PostgreSQL 16 (row-level security, exclusion constraints) · Zod · Recharts · sharp · Vitest · Playwright + axe · GitHub Actions. Fonts: Space Grotesk and Manrope (SIL OFL, self-hosted).
+
+## Getting started
+Requirements: Node 20.9+ (22 recommended), PostgreSQL 16 with `btree_gist` and `citext`.
+
+```bash
+npm ci
+createdb unihub_dev            # and unihub_test, unihub_e2e for tests
+cp .env.example .env.local     # fill DATABASE_URL, DATABASE_ADMIN_URL, APP_DB_PASSWORD, APP_HASH_SECRET
+npm run db:migrate             # creates the unihub_app role, applies migrations
+npm run db:seed                # synthetic demo data (development only)
+npm run dev                    # http://localhost:3000
+```
+Demo accounts (development seed only, password `demo-password-2026`): `buyer@demo.unihub.test`, `seller.bakery@demo.unihub.test`, `seller.nails@demo.unihub.test`, `moderator.aiu@demo.unihub.test`, `admin@demo.unihub.test`. Without an email provider, emails appear at `/dev/mail`.
+
+## Tests
+```bash
+npm test                 # 49 unit + PostgreSQL integration tests (incl. concurrency and financial integrity)
+npm run build && npx playwright test   # 28 E2E, accessibility, responsive and screenshot tests
+```
+Results and Lighthouse measurements: [docs/TESTING.md](docs/TESTING.md).
 
 ## Documentation
-| Document | Contents |
-|---|---|
-| [CLAUDE.md](CLAUDE.md) | Working rules and context for contributors and Claude Code sessions |
-| [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md) | Original specification |
-| [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) | Roles, journeys, workflows, business rules |
-| [docs/COMPETITOR_RESEARCH.md](docs/COMPETITOR_RESEARCH.md) | Seven platforms reviewed, with access limits |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Visual identity, tokens, components, accessibility |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, engines, decisions |
-| [docs/DATABASE.md](docs/DATABASE.md) | Schema, integrity rules, isolation |
-| [docs/MEDIA_MANIFEST.md](docs/MEDIA_MANIFEST.md) | Every media asset with source and licence |
-| [docs/SECURITY.md](docs/SECURITY.md) | Threat model, controls, PDPA questions |
-| [docs/TESTING.md](docs/TESTING.md) | Test strategy and results |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Environments and release flow |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Phases, dependencies, acceptance criteria |
-| [docs/OPEN_DECISIONS.md](docs/OPEN_DECISIONS.md) | Decisions, credentials and legal items outstanding |
-| [docs/PHASE_0_HANDOVER.md](docs/PHASE_0_HANDOVER.md) | Phase 0 handover report |
+[Master specification](docs/MASTER_SPECIFICATION.md) · [Requirements](docs/PRODUCT_REQUIREMENTS.md) · [Competitor research](docs/COMPETITOR_RESEARCH.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [Server interface](docs/API.md) · [Financial system](docs/FINANCIAL_SYSTEM.md) · [Security](docs/SECURITY.md) · [Media manifest](docs/MEDIA_MANIFEST.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Decisions](docs/DECISIONS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Next actions](docs/NEXT_ACTIONS.md)
 
-## Planned stack
-Next.js · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage, Realtime) · Zod · Vitest · Playwright · Vercel.
-
-## Getting started (Phase 0)
-```bash
-cp .env.example .env.local          # values not needed yet
-npm i -D @electric-sql/pglite
-node tests/db/schema-draft.check.mjs supabase/schema-draft.sql
-```
-
-## Notes
-- University names appear as directory examples only and do not imply partnership or endorsement.
-- UniHub does not hold buyer funds. Cash and DuitNow QR payments go directly to sellers.
+## Status
+Not deployed. Legal pages are drafts pending professional review. University names appear as a directory only; no partnership or endorsement is implied.
