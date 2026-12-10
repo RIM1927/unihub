@@ -1,0 +1,14 @@
+{
+  "_note": "Initial directory examples only. Listing a university does NOT imply partnership or endorsement. Email domains are intentionally empty: confirm each with the institution before enabling institutional-email verification. is_active stays false until a launch decision (D-04).",
+  "universities": [
+    { "slug": "aiu",   "short_name": "AIU",   "name": "Albukhary International University",                 "state": "Kedah",          "email_domains": [], "is_active": false },
+    { "slug": "um",    "short_name": "UM",    "name": "Universiti Malaya",                                  "state": "Kuala Lumpur",   "email_domains": [], "is_active": false },
+    { "slug": "utm",   "short_name": "UTM",   "name": "Universiti Teknologi Malaysia",                      "state": "Johor",          "email_domains": [], "is_active": false },
+    { "slug": "ukm",   "short_name": "UKM",   "name": "Universiti Kebangsaan Malaysia",                     "state": "Selangor",       "email_domains": [], "is_active": false },
+    { "slug": "usm",   "short_name": "USM",   "name": "Universiti Sains Malaysia",                          "state": "Pulau Pinang",   "email_domains": [], "is_active": false },
+    { "slug": "upm",   "short_name": "UPM",   "name": "Universiti Putra Malaysia",                          "state": "Selangor",       "email_domains": [], "is_active": false },
+    { "slug": "iium",  "short_name": "IIUM",  "name": "International Islamic University Malaysia",          "state": "Selangor",       "email_domains": [], "is_active": false },
+    { "slug": "uum",   "short_name": "UUM",   "name": "Universiti Utara Malaysia",                          "state": "Kedah",          "email_domains": [], "is_active": false },
+    { "slug": "umpsa", "short_name": "UMPSA", "name": "Universiti Malaysia Pahang Al-Sultan Abdullah",      "state": "Pahang",         "email_domains": [], "is_active": false }
+  ]
+}
