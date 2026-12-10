@@ -58,7 +58,7 @@ export async function read<T>(ctx: DbContext, fn: (db: Db) => Promise<T>): Promi
 }
 
 /** Query without user context: only for public catalogue tables (no RLS). */
-export async function q<T extends pg.QueryResultRow = pg.QueryResultRow>(sql: string, params: unknown[] = []) {
+export async function q<T extends pg.QueryResultRow = any>(sql: string, params: unknown[] = []) {
   return pool().query<T>(sql, params);
 }
 

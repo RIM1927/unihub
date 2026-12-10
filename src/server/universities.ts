@@ -8,6 +8,7 @@ import { assertCan } from './actor';
 import { audit } from './audit';
 import { queueEmail } from './email';
 import { notify } from './notify';
+import { deleteObject } from './storage';
 
 export interface University { id: string; slug: string; name: string; short_name: string; state: string | null; public_browsing: boolean; is_active: boolean; is_example: boolean }
 
@@ -119,11 +120,18 @@ export async function reviewVerification(db: Db, actor: Actor, requestId: string
     '/account/verification');
 }
 
-/** Retention control: remove document files 30 days after a decision (keeps the decision record). */
+/**
+ * Retention control: 30 days after a decision, delete the document file and its media record.
+ * The decision itself (status, reviewer, reason, dates) is kept.
+ */
 export async function purgeDecidedDocuments(db: Db, olderThanDays = 30) {
-  const r = await db.query(
-    `update app.verification_requests set document_media_id = null, document_deleted_at = now()
-      where document_media_id is not null and status <> 'pending' and reviewed_at < now() - make_interval(days => $1)
-      returning id`, [olderThanDays]);
-  return r.rowCount ?? 0;
+  const due = await db.query(
+    `select v.id, v.document_media_id, m.storage_key from app.verification_requests v join app.media_assets m on m.id = v.document_media_id
+      where v.status <> 'pending' and v.reviewed_at < now() - make_interval(days => $1) for update of v`, [olderThanDays]);
+  for (const row of due.rows) {
+    await db.query(`update app.verification_requests set document_media_id = null, document_deleted_at = now() where id = $1`, [row.id]);
+    await db.query(`delete from app.media_assets where id = $1`, [row.document_media_id]);
+    await deleteObject(row.storage_key);
+  }
+  return due.rowCount ?? 0;
 }

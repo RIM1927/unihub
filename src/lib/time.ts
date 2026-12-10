@@ -47,3 +47,6 @@ export function hhmmOf(minutes: number): string {
 }
 
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** Request-time clock for server components (one call per render; keeps components lint-pure). */
+export const nowMs = () => Date.now();

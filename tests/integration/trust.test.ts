@@ -159,3 +159,23 @@ describe('messaging, reviews, moderation', () => {
     await expect(sql(`delete from app.audit_logs where id = (select min(id) from app.audit_logs)`)).rejects.toThrow(/append-only/);
   });
 });
+
+describe('retention', () => {
+  it('deletes decided verification documents after the retention period but keeps the decision', async () => {
+    const { purgeDecidedDocuments } = await import('@/server/universities');
+    const { mkdirSync, writeFileSync, existsSync } = await import('node:fs');
+    const student = await makeUser({ verifiedAt: null });
+    const keyPath = `private/verification_document/${key()}.pdf`;
+    mkdirSync(`${process.env.STORAGE_DIR}/private/verification_document`, { recursive: true });
+    writeFileSync(`${process.env.STORAGE_DIR}/${keyPath}`, '%PDF-1.4 test');
+    const doc = (await sql(`insert into app.media_assets (owner_id, visibility, storage_key, mime_type, bytes, purpose) values ($1,'private',$2,'application/pdf',13,'verification_document') returning id`, [student, keyPath]))[0].id;
+    const aiu = await uni('aiu');
+    const m = (await sql(`insert into app.university_memberships (user_id, university_id, status) values ($1,$2,'approved') returning id`, [student, aiu]))[0].id;
+    const v = (await sql(`insert into app.verification_requests (membership_id, user_id, university_id, method, document_media_id, status, reviewed_at) values ($1,$2,$3,'document',$4,'approved', now() - interval '31 days') returning id`, [m, student, aiu, doc]))[0].id;
+    const n = await tx({ system: true }, (db) => purgeDecidedDocuments(db, 30));
+    expect(n).toBeGreaterThanOrEqual(1);
+    expect(existsSync(`${process.env.STORAGE_DIR}/${keyPath}`)).toBe(false);
+    expect((await sql(`select count(*)::int n from app.media_assets where id=$1`, [doc]))[0].n).toBe(0);
+    expect((await sql(`select status, document_deleted_at is not null as deleted from app.verification_requests where id=$1`, [v]))[0]).toEqual({ status: 'approved', deleted: true });
+  });
+});

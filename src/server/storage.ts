@@ -1,5 +1,5 @@
 import 'server-only';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
@@ -25,6 +25,12 @@ export async function getObject(key: string): Promise<Buffer> {
   const p = join(root(), key);
   if (!p.startsWith(root())) throw new Error('bad key');
   return readFile(p);
+}
+
+export async function deleteObject(key: string) {
+  const p = join(root(), key);
+  if (!p.startsWith(root())) throw new Error('bad key');
+  await rm(p, { force: true });
 }
 
 export type Purpose =

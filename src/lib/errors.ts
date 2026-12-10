@@ -14,7 +14,7 @@ export const notFound = (msg = 'Not found.') => new AppError('not_found', msg, 4
 export const invalid = (msg: string) => new AppError('invalid', msg, 400);
 export const conflict = (msg: string) => new AppError('conflict', msg, 409);
 
-export type ActionResult<T = undefined> =
+export type ActionResult<T = unknown> =
   | { ok: true; data?: T; message?: string }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
 

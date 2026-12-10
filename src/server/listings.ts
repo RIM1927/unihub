@@ -37,7 +37,7 @@ export async function createListing(
   await checkCategory(db, input.categoryId, type);
   if (type === 'product' && (!extra.variants || extra.variants.length === 0)) throw invalid('Add at least one option with a price and stock.');
   if (type === 'service_appointment' && !extra.service) throw invalid('Add a duration for this service.');
-  if (type !== 'service_request' && input.basePriceSen === null) throw invalid('Set a price.');
+  if (type === 'service_appointment' && input.basePriceSen === null) throw invalid('Set a price.');
 
   let slug = slugify(input.title);
   if ((await db.query(`select 1 from app.listings where business_id=$1 and slug=$2`, [businessId, slug])).rowCount) slug = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
