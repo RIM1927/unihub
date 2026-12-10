@@ -3,6 +3,7 @@ import { searchListings, type ListingFilters } from '@/server/catalog';
 import { parseRinggit } from '@/lib/money';
 import { ListingTile } from './listing-card';
 import { EmptyState, Pagination } from './ui';
+import { ResponsiveDetails } from './responsive-details';
 
 export type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
@@ -45,6 +46,7 @@ export async function MarketplaceResults({ basePath, sp, filters, categories, hi
           <label className="label" htmlFor="f-q">Search</label>
           <input id="f-q" name="q" type="search" defaultValue={one(sp.q)} className="input" placeholder="brownies, fade, tutor…" />
         </div>
+        <ResponsiveDetails summary={`Filters${active.length ? ` (${active.length})` : ''}`} forceOpen={active.length > 1}>
         {!hideCategory && (
           <div>
             <label className="label" htmlFor="f-cat">Category</label>
@@ -99,6 +101,7 @@ export async function MarketplaceResults({ basePath, sp, filters, categories, hi
             <option value="rating">Highest rated</option>
           </select>
         </div>
+        </ResponsiveDetails>
         <div className="flex gap-2">
           <button className="btn btn-primary flex-1">Apply</button>
           {active.length > 0 && <Link href={basePath} className="btn btn-secondary">Clear</Link>}

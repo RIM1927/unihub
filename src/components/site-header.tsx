@@ -33,7 +33,7 @@ export async function SiteHeader() {
         <form action="/search" className="ml-auto hidden min-w-0 flex-1 md:flex md:max-w-xs" role="search">
           <label htmlFor="site-q" className="sr-only">Search {campus ? campus.short_name : 'UniHub'}</label>
           <input id="site-q" name="q" type="search" placeholder={campus ? `Search ${campus.short_name}` : 'Search UniHub'} className="input !min-h-10 rounded-r-none" />
-          <button className="btn btn-primary !min-h-10 rounded-l-none px-3" aria-label="Search">Go</button>
+          <button className="btn btn-primary !min-h-10 rounded-l-none px-3">Search</button>
         </form>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <Link href="/campuses" className="hidden rounded-xs border border-line-strong px-2.5 py-1.5 text-sm font-bold text-navy sm:inline-block" title="Change campus">

@@ -7,7 +7,7 @@ export function SalesChart({ data }: { data: { day: string; gross_sen: number; c
   return (
     <div className="h-64 w-full" aria-hidden="true">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+        <BarChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false} tabIndex={-1}>
           <CartesianGrid vertical={false} stroke="#DCE5F0" />
           <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#5B6478' }} tickLine={false} axisLine={{ stroke: '#727C93' }} interval="preserveStartEnd" minTickGap={16} />
           <YAxis tick={{ fontSize: 12, fill: '#5B6478' }} tickLine={false} axisLine={false} width={48} tickFormatter={(v) => `RM${v}`} />

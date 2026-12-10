@@ -65,9 +65,11 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
                 ))}
             </div>
           ) : (
-            <div className="plate aspect-[4/5] max-h-[38rem] w-full p-6" role="img" aria-label="No photos uploaded yet">
-              <span className="eyebrow !text-navy-soft">{l.category_name} · no photos yet</span>
-              <span className="font-display text-[clamp(2.25rem,1.5rem+3vw,4rem)] font-semibold leading-[0.95] tracking-[-0.035em]">{l.title}</span>
+            <div className={`flex aspect-[16/11] w-full flex-col justify-between border p-6 ${l.type === 'service_appointment' ? 'border-navy bg-navy text-steel' : 'border-line bg-steel text-navy'}`} role="img" aria-label="The seller has not uploaded photos yet">
+              <span className="eyebrow !text-current opacity-75">{l.category_name} · photos not uploaded yet</span>
+              <span className="font-display text-[clamp(2.5rem,1.5rem+4vw,5rem)] font-semibold leading-none tracking-[-0.04em] tabular">
+                {l.type === 'service_appointment' ? `${l.duration_minutes} min` : l.type === 'service_request' ? (l.price_note ?? 'Quote') : formatRM(l.base_price_sen)}
+              </span>
             </div>
           )}
         </div>

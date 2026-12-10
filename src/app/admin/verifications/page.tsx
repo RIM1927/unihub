@@ -60,7 +60,7 @@ export default async function Verifications({ searchParams }: { searchParams: SP
       {can(actor, 'verification.review', null) && (
         <section className="mt-12 border-t-2 border-navy pt-5" aria-labelledby="retention">
           <h2 id="retention" className="text-xl">Retention</h2>
-          <p className="mb-3 mt-1 max-w-2xl text-sm text-muted">Removes the link to verification documents decided more than 30 days ago. The decision record stays. The 30-day period is a proposal pending legal review.</p>
+          <p className="mb-3 mt-1 max-w-2xl text-sm text-muted">Deletes verification document files (and their media records) decided more than 30 days ago. The decision record stays. The 30-day period is a proposal pending legal review.</p>
           <ActionForm action={purgeDocumentsAction} className="space-y-3"><SubmitButton className="btn btn-secondary btn-sm">Run retention cleanup</SubmitButton></ActionForm>
         </section>
       )}
