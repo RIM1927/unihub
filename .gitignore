@@ -42,3 +42,5 @@ npm-debug.log*
 # local object storage
 storage/
 .test-storage/
+
+.e2e-storage/

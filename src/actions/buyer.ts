@@ -31,7 +31,7 @@ const fulfilment = (fd: FormData) => {
 
 // ── Cart & checkout ──
 export async function addToCartAction(_: R, fd: FormData) {
-  return authed((db, a) => addToCart(db, a, uuid(fd, 'variantId'), int(fd, 'quantity') ?? 1), { revalidate: ['/cart'], message: 'Added to your cart.' });
+  return authed((db, a) => addToCart(db, a, uuid(fd, 'variantId'), int(fd, 'quantity') ?? 1), { revalidate: ['/cart'] });
 }
 export async function setQuantityAction(_: R, fd: FormData) {
   return authed((db, a) => setCartQuantity(db, a, uuid(fd, 'variantId'), int(fd, 'quantity') ?? 0), { revalidate: ['/cart'] });
