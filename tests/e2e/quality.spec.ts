@@ -97,3 +97,11 @@ test.describe('responsive layouts and screenshots', () => {
     await shot('admin-reconciliation', '/admin/reconciliation');
   });
 });
+
+test('signed-out visitors to private areas get a real 307 to sign-in', async ({ request }) => {
+  for (const path of ['/account/orders', '/studio', '/admin', '/messages']) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.status(), path).toBe(307);
+    expect(res.headers()['location']).toContain(`/sign-in?next=${encodeURIComponent(path)}`);
+  }
+});

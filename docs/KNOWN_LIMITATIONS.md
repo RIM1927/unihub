@@ -23,3 +23,11 @@ Commission rate (D-01), overdue handling (D-02), UniHub's settlement account (D-
 - **Analytics** are computed on request; large datasets would need materialised views.
 - **i18n:** English only.
 - **TypeScript 7** not adopted (tooling compatibility); pinned to 5.9.3.
+
+## Soft 404s on dynamic routes (framework behaviour)
+Unknown campuses, businesses, listings and orders render the not-found page with HTTP **200** plus
+`<meta name="robots" content="noindex">`. Next.js 16 starts streaming the layout before `notFound()`
+runs, so the status cannot change (see `node_modules/next/dist/docs/app/api-reference/functions/not-found.md`).
+Removing `loading.tsx` was tested and does not change it. Unmatched URLs still return a real 404.
+Search engines skip these pages because of the `noindex` tag. Fixing this would mean resolving the
+entity in the proxy before rendering. That's a possible follow-up, not a blocker.

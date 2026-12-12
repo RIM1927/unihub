@@ -112,3 +112,16 @@ describe('upload sniffing', () => {
     expect(sniff(Buffer.from('<html><script>xx</script>'))).toBeNull();
   });
 });
+
+import { safeNext } from '@/lib/safe-next';
+describe('safeNext', () => {
+  it('keeps same-origin paths', () => {
+    expect(safeNext('/account/orders?x=1')).toBe('/account/orders?x=1');
+  });
+  it.each(['//evil.com', '/\\evil.com', 'https://evil.com', 'evil', '', '/a\nb'])('rejects %j', (v) => {
+    expect(safeNext(v)).toBe('/account');
+  });
+  it('uses the given fallback', () => {
+    expect(safeNext(null, '/campus/aiu')).toBe('/campus/aiu');
+  });
+});

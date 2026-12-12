@@ -1,3 +1,4 @@
+import { safeNext } from '@/lib/safe-next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getActor } from '@/lib/session';
@@ -8,7 +9,7 @@ export const metadata = { title: 'Sign in' };
 
 export default async function SignIn({ searchParams }: { searchParams: Promise<{ next?: string; reset?: string }> }) {
   const sp = await searchParams;
-  if (await getActor()) redirect(sp.next?.startsWith('/') ? sp.next : '/account');
+  if (await getActor()) redirect(safeNext(sp.next));
   return (
     <>
       <h1 className="text-3xl">Sign in</h1>

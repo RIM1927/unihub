@@ -1,4 +1,5 @@
 'use server';
+import { safeNext } from '@/lib/safe-next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { tx } from '@/lib/db';
@@ -13,7 +14,6 @@ import { hmac } from '@/lib/crypto';
 import { z } from 'zod';
 import { authed, str } from '@/lib/action';
 
-const safeNext = (n: string | null) => (n && n.startsWith('/') && !n.startsWith('//') ? n : '/account');
 async function ipKey() {
   const h = await headers();
   return hmac(h.get('x-forwarded-for')?.split(',')[0].trim() ?? h.get('x-real-ip') ?? 'local').slice(0, 24);
@@ -27,7 +27,7 @@ export async function chooseCampus(fd: FormData) {
   const s = await getSession();
   if (s) await tx({ userId: s.actor.id }, (db) => db.query(`update app.profiles set browsing_university_id=$2 where id=$1`, [s.actor.id, u.id]));
   const next = String(fd.get('next') ?? '');
-  redirect(next.startsWith('/') && !next.startsWith('//') ? next : `/campus/${u.slug}`);
+  redirect(safeNext(next, `/campus/${u.slug}`));
 }
 
 const SignUp = z.object({

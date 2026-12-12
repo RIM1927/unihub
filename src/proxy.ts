@@ -1,7 +1,18 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 // Per-request CSP nonce + security headers. Authorization is NOT done here (it lives in server code).
+const GATED = /^\/(account|studio|admin|messages|notifications)(\/|$)/;
+
 export function proxy(request: NextRequest) {
+  // Cheap early bounce for signed-out visitors so they get a real 307 instead of a streamed
+  // soft redirect. This only checks that the cookie exists; real authorization stays server-side.
+  const { pathname, search } = request.nextUrl;
+  if (GATED.test(pathname) && !request.cookies.has('uh_session')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/sign-in';
+    url.search = `?next=${encodeURIComponent(pathname + search)}`;
+    return NextResponse.redirect(url, 307);
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const isDev = process.env.NODE_ENV === 'development';
   const csp = [

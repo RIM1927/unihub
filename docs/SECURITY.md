@@ -65,3 +65,7 @@ None of the above is legal advice; it's a list of questions for one.
 - Secrets rotated on staff change and after any suspected exposure; rotation steps in `docs/DEPLOYMENT.md`.
 - Admin accounts require strong passwords now and MFA when enabled in Supabase Auth (Phase 4).
 - Backups: Supabase daily backups (plan-dependent); point-in-time recovery decision (C-02).
+
+## Dec 13 hardening
+- `src/proxy.ts` sends signed-out requests to `/account`, `/studio`, `/admin`, `/messages` and `/notifications` to sign-in with a real 307 (it only checks that the cookie exists; authorization stays server-side).
+- `src/lib/safe-next.ts` is the single validator for post-auth `next` targets. It closes an open redirect where `/sign-in?next=//evil.com` was accepted by the sign-in page, and it also rejects `/\host` and control characters. Covered by unit tests and by the e2e test for the 307.
