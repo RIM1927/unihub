@@ -38,3 +38,9 @@ npm-debug.log*
 
 # claude local settings
 .claude/settings.local.json
+
+# local object storage
+storage/
+.test-storage/
+
+.e2e-storage/

@@ -1,0 +1,12 @@
+{
+  "_note": "All text fields are PENDING founder confirmation (F-01, F-02, L-05). Do not fill with guesses. A profile renders only when full_name, position and biography are set and is_published is true. Slots are not yet matched to people.",
+  "founders": [
+    { "slot": 1, "portrait": "/images/founders/portrait/founder-01-portrait.webp", "portrait_fallback": "/images/founders/portrait/founder-01-portrait.jpg", "original": "/images/founders/original/founder-01.jpeg", "full_name": null, "position": null, "biography": null, "contribution": null, "linkedin_url": null, "alt_text": null, "is_published": false },
+    { "slot": 2, "portrait": "/images/founders/portrait/founder-02-portrait.webp", "portrait_fallback": "/images/founders/portrait/founder-02-portrait.jpg", "original": "/images/founders/original/founder-02.png",  "full_name": null, "position": null, "biography": null, "contribution": null, "linkedin_url": null, "alt_text": null, "is_published": false },
+    { "slot": 3, "portrait": "/images/founders/portrait/founder-03-portrait.webp", "portrait_fallback": "/images/founders/portrait/founder-03-portrait.jpg", "original": "/images/founders/original/founder-03.png",  "full_name": null, "position": null, "biography": null, "contribution": null, "linkedin_url": null, "alt_text": null, "is_published": false }
+  ],
+  "journey": {
+    "_note": "Hackathon journey entries. An award is shown only when award_verified is true and verification_source_url is set.",
+    "entries": []
+  }
+}
